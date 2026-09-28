@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Firebase Connection Check — LifeLink AI (Dev Only)</title>
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<div class="container" style="max-width: 640px;">
+  <div class="section">
+    <h1>Firebase Foundation Check</h1>
+    <p>
+      This page is a developer-only utility — it is not linked from the app
+      and isn't part of the Patient/Donor/Hospital/Admin UI. It exists only
+      to confirm that <code>firebase/firebase-config.js</code>,
+      <code>auth-service.js</code> and <code>firestore-service.js</code>
+      load and initialize correctly.
+    </p>
+
+    <div class="alert-banner warning mb-4">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div>
+        <code>firebase-config.js</code> currently has placeholder project values. The SDK
+        initialization checks below will pass regardless, but the live Firestore read will
+        fail until you replace them with your real Firebase project config and enable
+        Authentication + Firestore in the Firebase Console.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="panel-header"><h3>Results</h3></div>
+      <div id="results"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { app, auth, db } from "./firebase-config.js";
+  import { getCurrentUser } from "./auth-service.js";
+  import { getCollection } from "./firestore-service.js";
+
+  const results = document.getElementById("results");
+
+  function logResult(label, ok, detail) {
+    const row = document.createElement("div");
+    row.className = "ai-panel__row";
+    row.innerHTML = `<span>${label}</span><span class="badge ${ok ? "badge-success" : "badge-danger"}">${ok ? "OK" : "Error"}</span>`;
+    results.appendChild(row);
+
+    if (detail) {
+      const d = document.createElement("p");
+      d.className = "form-hint";
+      d.style.margin = "0 0 var(--space-2)";
+      d.textContent = detail;
+      results.appendChild(d);
+    }
+  }
+
+  // 1. Did the Firebase app object initialize?
+  try {
+    logResult("Firebase App initialized", Boolean(app), `Project ID in config: ${app.options.projectId}`);
+  } catch (err) {
+    logResult("Firebase App initialized", false, err.message);
+  }
+
+  // 2. Did the Auth service initialize?
+  try {
+    logResult("Auth service ready", Boolean(auth));
+  } catch (err) {
+    logResult("Auth service ready", false, err.message);
+  }
+
+  // 3. Did the Firestore service initialize?
+  try {
+    logResult("Firestore service ready", Boolean(db));
+  } catch (err) {
+    logResult("Firestore service ready", false, err.message);
+  }
+
+  // 4. Does auth-service.getCurrentUser() run without throwing?
+  getCurrentUser()
+    .then((user) => {
+      logResult(
+        "getCurrentUser() executed",
+        true,
+        user ? `Signed in as ${user.email}` : "No user currently signed in (expected on a fresh project)."
+      );
+    })
+    .catch((err) => {
+      logResult("getCurrentUser() executed", false, err.message);
+    });
+
+  // 5. Can firestore-service.getCollection() actually reach Firestore?
+  // This is expected to fail until firebaseConfig has real project values.
+  getCollection("_connection_test")
+    .then(() => {
+      logResult("Firestore read reachable", true, "Connected to your Firestore project.");
+    })
+    .catch((err) => {
+      logResult(
+        "Firestore read reachable",
+        false,
+        `${err.message} — expected until firebase-config.js has your real project values.`
+      );
+    });
+</script>
+
+</body>
+</html>

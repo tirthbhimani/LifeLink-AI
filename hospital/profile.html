@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Profile — LifeLink AI Hospital</title>
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/dashboard.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+<script type="module">
+  import { requireRole, wireLogout } from "../js/auth-guard.js";
+  requireRole('hospital');
+  document.addEventListener('DOMContentLoaded', wireLogout);
+</script>
+
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar__brand"><span class="dot">●</span> LifeLink AI</div>
+    <nav class="sidebar__nav">
+      <a href="dashboard.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Dashboard
+      </a>
+      <a href="blood-requests.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Blood Requests
+      </a>
+      <a href="donor-matches.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        Donor Matches
+      </a>
+      <a href="inventory.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 7l2-4h14l2 4"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+        Inventory
+      </a>
+      <a href="donation-records.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+        Donation Records
+      </a>
+      <a href="profile.html" class="sidebar__link active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+        Profile
+      </a>
+    </nav>
+    <div class="sidebar__footer">
+      <a href="../login.html" class="sidebar__link" data-logout>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+
+    <header class="navbar" style="margin-bottom: var(--space-6);">
+      <div class="navbar__inner">
+        <button class="btn btn-ghost btn-sm" data-sidebar-toggle aria-label="Toggle sidebar">☰</button>
+        <div class="navbar__actions">
+          <span class="text-muted" id="orgHeaderLabel" style="font-size: var(--fs-sm);">Loading…</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-header">
+      <div>
+        <h1>Organization Profile</h1>
+        <p style="margin:0;">Hospital / blood bank details on record</p>
+      </div>
+    </div>
+
+    <div class="card" style="max-width: 640px;">
+      <form id="hospitalProfileForm">
+        <div class="form-group">
+          <label class="form-label" for="orgName">Organization Name</label>
+          <input id="orgName" type="text" class="form-control" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="orgEmail">Email</label>
+            <input id="orgEmail" type="email" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="orgPhone">Phone</label>
+            <input id="orgPhone" type="tel" class="form-control" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="orgAddress">Address</label>
+          <input id="orgAddress" type="text" class="form-control" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="orgLicense">Registration / License Number</label>
+          <input id="orgLicense" type="text" class="form-control" required />
+          <span class="form-hint">Placeholder field — verification is not implemented in this prototype.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Profile</button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script type="module">
+  import { loadProfile, saveProfile } from "../js/profile-loader.js";
+
+  const fieldMap = {
+    name: 'orgName',
+    phone: 'orgPhone',
+    address: 'orgAddress',
+    license: 'orgLicense',
+  };
+
+  loadProfile(fieldMap, 'orgEmail').then((result) => {
+    const label = document.getElementById('orgHeaderLabel');
+    if (label && result?.profile) {
+      label.textContent = `${result.profile.name || 'Hospital'} • ${result.profile.email || ''}`;
+    }
+  });
+
+  document.getElementById('hospitalProfileForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    await saveProfile(fieldMap);
+    showToast('Profile saved', 'success');
+  });
+</script>
+</body>
+</html>

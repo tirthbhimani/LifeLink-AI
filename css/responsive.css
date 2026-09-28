@@ -1,0 +1,60 @@
+/* ==========================================================================
+   LifeLink AI — Responsive rules
+   Mobile-first overrides, loaded after style.css / dashboard.css
+   ========================================================================== */
+
+/* Tablet and below */
+@media (max-width: 960px) {
+  .form-row { grid-template-columns: 1fr; }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+    z-index: 200;
+    box-shadow: var(--shadow-lg);
+    transition: transform var(--transition-base);
+  }
+
+  .sidebar.open { transform: translateX(0); }
+
+  .main-content { padding: var(--space-5) var(--space-4); }
+}
+
+/* Mobile */
+@media (max-width: 720px) {
+  .navbar__links { display: none; }
+  .navbar__toggle { display: block; }
+
+  .navbar__links.mobile-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: var(--navbar-height);
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-4) var(--space-5);
+    gap: var(--space-4);
+  }
+
+  h1 { font-size: var(--fs-2xl); }
+  h2 { font-size: var(--fs-xl); }
+
+  .section { padding: var(--space-6) 0; }
+
+  .page-header { flex-direction: column; align-items: flex-start; }
+
+  .table-toolbar { flex-direction: column; align-items: stretch; }
+  .search-input { min-width: 0; }
+
+  .modal { max-width: 100%; margin: 0 var(--space-3); }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+  .container { padding: 0 var(--space-4); }
+  .card-grid { grid-template-columns: 1fr; }
+}

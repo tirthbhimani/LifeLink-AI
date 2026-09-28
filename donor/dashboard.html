@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LifeLink AI — Donor Dashboard</title>
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/dashboard.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+<script type="module">
+  import { requireRole, wireLogout } from "../js/auth-guard.js";
+  requireRole('donor');
+  document.addEventListener('DOMContentLoaded', wireLogout);
+</script>
+
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar__brand"><span class="dot">●</span> LifeLink AI</div>
+    <nav class="sidebar__nav">
+      <a href="dashboard.html" class="sidebar__link active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Dashboard
+      </a>
+      <a href="donation_history.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Donation History
+      </a>
+      <a href="emergency_request.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Emergency Request
+      </a>
+      <a href="profile.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+        Profile
+      </a>
+    </nav>
+    <div class="sidebar__footer">
+      <a href="../login.html" class="sidebar__link" data-logout>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+
+    <header class="navbar" style="margin-bottom: var(--space-6);">
+      <div class="navbar__inner">
+        <button class="btn btn-ghost btn-sm" data-sidebar-toggle aria-label="Toggle sidebar">☰</button>
+        <div class="navbar__actions">
+          <span class="text-muted" style="font-size: var(--fs-sm);">Welcome, Donor</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-header">
+      <div>
+        <h1>Donor Dashboard</h1>
+        <p style="margin:0;">Manage your donations, emergency requests, and profile.</p>
+      </div>
+    </div>
+
+    <div class="card" style="max-width: 640px;">
+      <h3 style="margin-top:0;">Quick actions</h3>
+      <div class="flex gap-3" style="flex-wrap: wrap;">
+        <a class="btn btn-primary" href="donation_history.html">Donation History</a>
+        <a class="btn btn-outline" href="emergency_request.html">Emergency Request</a>
+        <a class="btn btn-outline" href="profile.html">My Profile</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

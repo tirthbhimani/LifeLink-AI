@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LifeLink AI — Emergency Request</title>
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/dashboard.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+<script type="module">
+  import { requireRole, wireLogout } from "../js/auth-guard.js";
+  requireRole('donor');
+  document.addEventListener('DOMContentLoaded', wireLogout);
+</script>
+
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar__brand"><span class="dot">●</span> LifeLink AI</div>
+    <nav class="sidebar__nav">
+      <a href="dashboard.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Dashboard
+      </a>
+      <a href="donation_history.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Donation History
+      </a>
+      <a href="emergency_request.html" class="sidebar__link active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Emergency Request
+      </a>
+      <a href="profile.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+        Profile
+      </a>
+    </nav>
+    <div class="sidebar__footer">
+      <a href="../login.html" class="sidebar__link" data-logout>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+
+    <header class="navbar" style="margin-bottom: var(--space-6);">
+      <div class="navbar__inner">
+        <button class="btn btn-ghost btn-sm" data-sidebar-toggle aria-label="Toggle sidebar">☰</button>
+      </div>
+    </header>
+
+    <div class="page-header">
+      <div>
+        <h1>Emergency Request</h1>
+        <p style="margin:0;">Active blood requests across the platform</p>
+      </div>
+    </div>
+
+    <div class="alert-banner info mb-4">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <div>Every active request is shown, including ones your blood group can't safely donate to — check the Compatibility column before responding. Accept/Decline isn't available yet.</div>
+    </div>
+
+    <div id="requestList" style="display:flex; flex-direction:column; gap: var(--space-4);">
+      <div class="card">Loading active requests…</div>
+    </div>
+
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script type="module">
+  import { getAllRequests } from "../js/blood-request-service.js";
+  import { isCompatibleDonor } from "../js/blood-compatibility.js";
+  import { getCurrentUser } from "../firebase/auth-service.js";
+  import { getDocument } from "../firebase/firestore-service.js";
+
+  const OPEN_STATUSES = ["pending", "matching", "matched"];
+  const URGENCY_BADGE = { Critical: "badge-danger", High: "badge-warning", Medium: "badge-info", Low: "badge-neutral" };
+
+  const list = document.getElementById("requestList");
+
+  function requestCard(r, donorBloodGroup) {
+    const compatible = donorBloodGroup ? isCompatibleDonor(r.bloodGroup, donorBloodGroup) : false;
+    const compatBadge = donorBloodGroup
+      ? (compatible
+          ? `<span class="badge badge-success">Compatible / Recommended</span>`
+          : `<span class="badge badge-neutral">Not Compatible</span>`)
+      : `<span class="badge badge-neutral">Add your blood group in Profile to see compatibility</span>`;
+
+    return `
+      <div class="card" data-compatible="${compatible ? "1" : "0"}">
+        <div class="flex justify-between items-center" style="flex-wrap:wrap; gap: var(--space-2);">
+          <h3 style="margin:0;">${r.patientName} — ${r.bloodGroup}</h3>
+          <span class="badge ${URGENCY_BADGE[r.urgency] || "badge-neutral"}">${r.urgency}</span>
+        </div>
+        <p style="margin: var(--space-2) 0 0;"><b>Units Needed:</b> ${r.unitsRequired}</p>
+        <p style="margin:0;"><b>Location:</b> ${r.hospitalLocation} (${r.hospitalName})</p>
+        <p style="margin:0;"><b>Required Date:</b> ${new Date(r.createdAt).toLocaleDateString()}</p>
+        <p style="margin:0;"><b>Status:</b> ${r.status}</p>
+        <p style="margin: var(--space-2) 0 0;">${compatBadge}</p>
+      </div>
+    `;
+  }
+
+  async function loadRequests() {
+    try {
+      const [allRequests, user] = await Promise.all([getAllRequests(), getCurrentUser()]);
+      const active = allRequests.filter((r) => OPEN_STATUSES.includes(r.status));
+
+      let donorBloodGroup = null;
+      if (user) {
+        const profile = await getDocument("users", user.uid);
+        donorBloodGroup = profile?.bloodGroup || null;
+      }
+
+      if (!active.length) {
+        list.innerHTML = `
+          <div class="empty-state card">
+            <h3>No active requests</h3>
+            <p>There are no pending, matching, or matched blood requests right now.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Compatible-for-this-donor requests first; incompatible ones still shown, just after.
+      const sorted = [...active].sort((a, b) => {
+        const aCompat = donorBloodGroup ? isCompatibleDonor(a.bloodGroup, donorBloodGroup) : false;
+        const bCompat = donorBloodGroup ? isCompatibleDonor(b.bloodGroup, donorBloodGroup) : false;
+        if (aCompat !== bCompat) return aCompat ? -1 : 1;
+        return a.createdAt < b.createdAt ? 1 : -1;
+      });
+
+      list.innerHTML = sorted.map((r) => requestCard(r, donorBloodGroup)).join("");
+    } catch (err) {
+      list.innerHTML = `<div class="card">Unable to load requests. Please try again.</div>`;
+    }
+  }
+
+  loadRequests();
+</script>
+</body>
+</html>

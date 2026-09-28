@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reports — LifeLink AI Admin</title>
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/dashboard.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+<script type="module">
+  import { requireRole, wireLogout } from "../js/auth-guard.js";
+  requireRole('admin');
+  document.addEventListener('DOMContentLoaded', wireLogout);
+</script>
+
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar__brand"><span class="dot">●</span> LifeLink AI</div>
+    <nav class="sidebar__nav">
+      <a href="dashboard.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Dashboard
+      </a>
+      <a href="users.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Users
+      </a>
+      <a href="requests.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Blood Requests
+      </a>
+      <a href="donor-matching.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        Donor Matching
+      </a>
+      <a href="reports.html" class="sidebar__link active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg>
+        Reports
+      </a>
+      <a href="#" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        Notifications
+      </a>
+      <a href="#" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+    <div class="sidebar__footer">
+      <a href="../login.html" class="sidebar__link" data-logout>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+
+    <header class="navbar" style="margin-bottom: var(--space-6);">
+      <div class="navbar__inner">
+        <button class="btn btn-ghost btn-sm" data-sidebar-toggle aria-label="Toggle sidebar">☰</button>
+        <div class="navbar__actions">
+          <span class="text-muted" style="font-size: var(--fs-sm);">Admin • admin@lifelink.ai</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-header">
+      <div>
+        <h1>Reports</h1>
+        <p style="margin:0;">Platform-wide summaries, from real Firestore data</p>
+      </div>
+    </div>
+
+    <div class="card-grid mb-4" id="statCards">
+      <div class="stat-card"><span class="stat-card__label">Loading…</span></div>
+    </div>
+
+    <div class="dashboard-grid">
+
+      <div class="flex" style="flex-direction: column; gap: var(--space-5);">
+
+        <div class="card">
+          <div class="panel-header"><h3>Blood Requests by Urgency</h3></div>
+          <div class="bar-chart" id="urgencyChart">Loading…</div>
+        </div>
+
+        <div class="card">
+          <div class="panel-header"><h3>Donor Activity</h3></div>
+          <div class="empty-state">
+            <h3>Not available yet</h3>
+            <p>Per-donor activity/donation counts aren't tracked yet.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flex" style="flex-direction: column; gap: var(--space-5);">
+
+        <div class="card">
+          <div class="panel-header"><h3>Blood Group Distribution (Donors)</h3></div>
+          <div class="bg-distribution" id="bgDistribution">Loading…</div>
+        </div>
+
+        <div class="card">
+          <div class="panel-header"><h3>Donation Summary</h3></div>
+          <div class="empty-state">
+            <h3>Not available yet</h3>
+            <p>Units donated aren't tracked yet.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script type="module">
+  import { getAllRequests, URGENCY_LEVELS, BLOOD_GROUPS } from "../js/blood-request-service.js";
+  import { getCollection } from "../firebase/firestore-service.js";
+
+  async function load() {
+    let requests = [];
+    let users = [];
+    try {
+      [requests, users] = await Promise.all([getAllRequests(), getCollection("users")]);
+    } catch (err) {
+      document.getElementById("statCards").innerHTML = `<div class="stat-card"><span class="stat-card__label">Unable to load data</span></div>`;
+      return;
+    }
+
+    const donors = users.filter((u) => u.role === "donor");
+    const completed = requests.filter((r) => r.status === "completed");
+    const fulfillmentRate = requests.length ? Math.round((completed.length / requests.length) * 100) : 0;
+
+    document.getElementById("statCards").innerHTML = `
+      <div class="stat-card">
+        <span class="stat-card__label">Total Requests</span>
+        <span class="stat-card__value">${requests.length}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Fulfilled Requests</span>
+        <span class="stat-card__value">${completed.length}</span>
+        <span class="stat-card__meta">${fulfillmentRate}% fulfillment rate</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Registered Donors</span>
+        <span class="stat-card__value">${donors.length}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Registered Users (all roles)</span>
+        <span class="stat-card__value">${users.length}</span>
+      </div>
+    `;
+
+    const urgencyCounts = URGENCY_LEVELS.map((u) => ({ label: u, count: requests.filter((r) => r.urgency === u).length }));
+    const maxUrgency = Math.max(1, ...urgencyCounts.map((u) => u.count));
+    document.getElementById("urgencyChart").innerHTML = urgencyCounts.map((u) => `
+      <div class="bar-chart__col"><div class="bar-chart__bar" style="height:${Math.round((u.count / maxUrgency) * 100)}%;" title="${u.count}"></div><span class="bar-chart__label">${u.label}</span></div>
+    `).join("");
+
+    document.getElementById("bgDistribution").innerHTML = BLOOD_GROUPS.map((bg) => {
+      const count = donors.filter((d) => d.bloodGroup === bg).length;
+      return `<div class="bg-pill"><div class="bg-pill__group">${bg}</div><div class="bg-pill__count">${count} donor${count === 1 ? "" : "s"}</div></div>`;
+    }).join("");
+  }
+
+  load();
+</script>
+</body>
+</html>

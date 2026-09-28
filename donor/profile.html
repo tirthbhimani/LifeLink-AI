@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LifeLink AI — Donor Profile</title>
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/dashboard.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+<script type="module">
+  import { requireRole, wireLogout } from "../js/auth-guard.js";
+  requireRole('donor');
+  document.addEventListener('DOMContentLoaded', wireLogout);
+</script>
+
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar__brand"><span class="dot">●</span> LifeLink AI</div>
+    <nav class="sidebar__nav">
+      <a href="dashboard.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Dashboard
+      </a>
+      <a href="donation_history.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Donation History
+      </a>
+      <a href="emergency_request.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Emergency Request
+      </a>
+      <a href="profile.html" class="sidebar__link active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+        Profile
+      </a>
+    </nav>
+    <div class="sidebar__footer">
+      <a href="../login.html" class="sidebar__link" data-logout>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+
+    <header class="navbar" style="margin-bottom: var(--space-6);">
+      <div class="navbar__inner">
+        <button class="btn btn-ghost btn-sm" data-sidebar-toggle aria-label="Toggle sidebar">☰</button>
+      </div>
+    </header>
+
+    <div class="page-header">
+      <div>
+        <h1>My Profile</h1>
+        <p style="margin:0;">Your registered donor details</p>
+      </div>
+    </div>
+
+    <div class="card" style="max-width: 640px;">
+      <div class="form-group">
+        <label class="form-label" for="name">Name</label>
+        <input id="name" type="text" class="form-control" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <input id="email" type="email" class="form-control" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="phone">Phone</label>
+          <input id="phone" type="text" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="blood">Blood Group</label>
+          <input id="blood" type="text" class="form-control" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="dob">Date of Birth</label>
+          <input id="dob" type="date" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="location">Location</label>
+          <input id="location" type="text" class="form-control" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="availability">Availability</label>
+        <input id="availability" type="text" class="form-control" />
+      </div>
+
+      <button class="btn btn-primary" onclick="saveProfile()">Save Profile</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script type="module">
+  import { loadProfile, saveProfile as saveProfileToFirestore } from "../js/profile-loader.js";
+
+  const fieldMap = {
+    name: 'name',
+    phone: 'phone',
+    bloodGroup: 'blood',
+    dob: 'dob',
+    location: 'location',
+    availability: 'availability',
+  };
+  loadProfile(fieldMap, 'email');
+
+  window.saveProfile = async function () {
+    await saveProfileToFirestore(fieldMap);
+    showToast("Profile saved successfully!", "success");
+  };
+</script>
+</body>
+</html>

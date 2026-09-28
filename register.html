@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Register — LifeLink AI</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<div class="auth-shell">
+
+  <div class="auth-shell__side">
+    <a href="index.html" class="navbar__brand" style="color:#fff;"><span class="dot" style="color:#fff;">●</span> LifeLink AI</a>
+    <div>
+      <h2>Join LifeLink AI.</h2>
+      <p>Register as a patient to request blood, a donor to help save lives, or a hospital/blood bank to coordinate requests.</p>
+    </div>
+    <p style="font-size: var(--fs-xs); opacity:0.7;">Academic PBL prototype — frontend only. Admin accounts are not publicly registrable.</p>
+  </div>
+
+  <div class="auth-shell__form">
+    <div class="card auth-card auth-card--wide">
+      <h2>Create an Account</h2>
+      <p style="margin-bottom: var(--space-5);">Choose how you'll use LifeLink AI to get the right registration form.</p>
+
+      <div class="form-group">
+        <label class="form-label">I want to register as</label>
+        <div class="role-select">
+          <div class="role-option" data-role="patient" onclick="selectRole('patient')">Patient</div>
+          <div class="role-option" data-role="donor" onclick="selectRole('donor')">Donor</div>
+          <div class="role-option" data-role="hospital" onclick="selectRole('hospital')">Hospital / Blood Bank</div>
+        </div>
+      </div>
+
+      <p id="roleHint" class="text-muted" style="text-align:center; padding: var(--space-4) 0;">Select a role above to continue.</p>
+
+      <!-- Patient form -->
+      <form id="form-patient" class="register-form hidden" onsubmit="handleRegisterSubmit(event, 'patient')">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="pName">Full Name</label>
+            <input id="pName" type="text" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pEmail">Email</label>
+            <input id="pEmail" type="email" class="form-control" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="pPhone">Phone</label>
+            <input id="pPhone" type="tel" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pPassword">Password</label>
+            <input id="pPassword" type="password" class="form-control" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="pBloodGroup">Blood Group</label>
+            <select id="pBloodGroup" class="form-control" required>
+              <option value="">Select</option>
+              <option>O+</option><option>O-</option><option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pLocation">Location</label>
+            <input id="pLocation" type="text" class="form-control" placeholder="City, State" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Register as Patient</button>
+      </form>
+
+      <!-- Donor form -->
+      <form id="form-donor" class="register-form hidden" onsubmit="handleRegisterSubmit(event, 'donor')">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="dName">Full Name</label>
+            <input id="dName" type="text" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="dEmail">Email</label>
+            <input id="dEmail" type="email" class="form-control" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="dPhone">Phone</label>
+            <input id="dPhone" type="tel" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="dPassword">Password</label>
+            <input id="dPassword" type="password" class="form-control" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="dBloodGroup">Blood Group</label>
+            <select id="dBloodGroup" class="form-control" required>
+              <option value="">Select</option>
+              <option>O+</option><option>O-</option><option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="dDob">Date of Birth</label>
+            <input id="dDob" type="date" class="form-control" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="dLocation">Location</label>
+            <input id="dLocation" type="text" class="form-control" placeholder="City, State" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="dAvailability">Availability</label>
+            <select id="dAvailability" class="form-control" required>
+              <option value="">Select</option>
+              <option>Available now</option>
+              <option>Available within a week</option>
+              <option>Currently unavailable</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Register as Donor</button>
+      </form>
+
+      <!-- Hospital / Blood Bank form -->
+      <form id="form-hospital" class="register-form hidden" onsubmit="handleRegisterSubmit(event, 'hospital')">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="hName">Organization Name</label>
+            <input id="hName" type="text" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hEmail">Email</label>
+            <input id="hEmail" type="email" class="form-control" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="hPhone">Phone</label>
+            <input id="hPhone" type="tel" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hAddress">Address</label>
+            <input id="hAddress" type="text" class="form-control" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="hLicense">Registration / License Number</label>
+            <input id="hLicense" type="text" class="form-control" placeholder="e.g. GJ-BB-2024-0142" required />
+            <span class="form-hint">Placeholder field — verification is not implemented in this prototype.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hPassword">Password</label>
+            <input id="hPassword" type="password" class="form-control" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Register Organization</button>
+      </form>
+
+      <p class="text-muted mt-4" style="text-align:center; margin-bottom:0;">
+        Already have an account? <a href="login.html" style="color: var(--color-primary); font-weight:600;">Login here</a>
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script type="module" src="js/auth-firebase.js"></script>
+<script>
+  // Hide the role hint once a role has been chosen (page-specific, kept inline to avoid touching shared JS files)
+  document.querySelectorAll('.role-option').forEach((el) => {
+    el.addEventListener('click', () => {
+      document.getElementById('roleHint').classList.add('hidden');
+    });
+  });
+</script>
+</body>
+</html>
